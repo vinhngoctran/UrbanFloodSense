@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urbanfloodsense"
+version = "0.1.0"
+description = "Urban flood monitoring network design and probabilistic forecasting"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0", "pandas>=2.1", "scipy>=1.11", "matplotlib>=3.8",
+  "geopandas>=1.0", "shapely>=2.0", "pyproj>=3.6", "pyogrio>=0.9",
+  "requests>=2.31", "torch>=2.2", "scikit-learn>=1.4",
+  "nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6.29", "jupyterlab>=4.1",
+]
+
+[project.scripts]
+urbanfloodsense = "urbanfloodsense.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["urbanfloodsense*"]
